@@ -1,0 +1,34 @@
+name: Deploy to Tencent COS
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Tencent COS
+        env:
+          TENCENT_SECRET_ID: ${{ secrets.TENCENT_SECRET_ID }}
+          TENCENT_SECRET_KEY: ${{ secrets.TENCENT_SECRET_KEY }}
+          TENCENT_REGION: ${{ secrets.TENCENT_REGION }}
+          TENCENT_BUCKET: ${{ secrets.TENCENT_BUCKET }}
+          TENCENT_PREFIX: ${{ secrets.TENCENT_PREFIX }}
+        run: |
+          node ./scripts/deploy-to-cos.cjs

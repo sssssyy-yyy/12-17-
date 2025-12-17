@@ -1,0 +1,28 @@
+{
+  "name": "mindsight-ai",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "deploy:cos": "node ./scripts/deploy-to-cos.cjs",
+    "preview": "vite preview",
+    "postinstall": "npm run build"
+  },
+  "dependencies": {
+    "lucide-react": "^0.344.0",
+    "cos-nodejs-sdk-v5": "*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "recharts": "^2.12.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.64",
+    "@types/react-dom": "^18.2.21",
+    "@vitejs/plugin-react": "^4.2.1",
+    "typescript": "^5.2.2",
+    "vite": "^5.1.6",
+    "wrangler": "^3.50.0"
+  }
+}
